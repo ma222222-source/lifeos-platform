@@ -1,0 +1,303 @@
+{
+  "version": "3.5.0",
+  "count": 33,
+  "sites": [
+    {
+      "id": "m1",
+      "name": "盛岡市 公式サイト",
+      "municipality": "盛岡市",
+      "type": "html-auto",
+      "url": "https://www.city.morioka.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m2",
+      "name": "八幡平市 公式サイト",
+      "municipality": "八幡平市",
+      "type": "html-auto",
+      "url": "https://www.city.hachimantai.lg.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m3",
+      "name": "雫石町 公式サイト",
+      "municipality": "雫石町",
+      "type": "html-auto",
+      "url": "https://www.town.shizukuishi.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m4",
+      "name": "葛巻町 公式サイト",
+      "municipality": "葛巻町",
+      "type": "html-auto",
+      "url": "https://www.town.kuzumaki.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m5",
+      "name": "岩手町 公式サイト",
+      "municipality": "岩手町",
+      "type": "html-auto",
+      "url": "https://www.town.iwate.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m6",
+      "name": "滝沢市 公式サイト",
+      "municipality": "滝沢市",
+      "type": "html-auto",
+      "url": "https://www.city.takizawa.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m7",
+      "name": "紫波町 公式サイト",
+      "municipality": "紫波町",
+      "type": "html-auto",
+      "url": "https://www.town.shiwa.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m8",
+      "name": "矢巾町 公式サイト",
+      "municipality": "矢巾町",
+      "type": "html-auto",
+      "url": "https://www.town.yahaba.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m9",
+      "name": "花巻市 公式サイト",
+      "municipality": "花巻市",
+      "type": "html-auto",
+      "url": "https://www.city.hanamaki.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m10",
+      "name": "北上市 公式サイト",
+      "municipality": "北上市",
+      "type": "html-auto",
+      "url": "https://www.city.kitakami.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m11",
+      "name": "遠野市 公式サイト",
+      "municipality": "遠野市",
+      "type": "html-auto",
+      "url": "https://www.city.tono.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m12",
+      "name": "一関市 公式サイト",
+      "municipality": "一関市",
+      "type": "html-auto",
+      "url": "https://www.city.ichinoseki.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m13",
+      "name": "奥州市 公式サイト",
+      "municipality": "奥州市",
+      "type": "html-auto",
+      "url": "https://www.city.oshu.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m14",
+      "name": "西和賀町 公式サイト",
+      "municipality": "西和賀町",
+      "type": "html-auto",
+      "url": "https://www.town.nishiwaga.lg.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m15",
+      "name": "金ケ崎町 公式サイト",
+      "municipality": "金ケ崎町",
+      "type": "html-auto",
+      "url": "https://www.town.kanegasaki.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m16",
+      "name": "平泉町 公式サイト",
+      "municipality": "平泉町",
+      "type": "html-auto",
+      "url": "https://www.town.hiraizumi.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m17",
+      "name": "宮古市 公式サイト",
+      "municipality": "宮古市",
+      "type": "html-auto",
+      "url": "https://www.city.miyako.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m18",
+      "name": "大船渡市 公式サイト",
+      "municipality": "大船渡市",
+      "type": "html-auto",
+      "url": "https://www.city.ofunato.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m19",
+      "name": "陸前高田市 公式サイト",
+      "municipality": "陸前高田市",
+      "type": "html-auto",
+      "url": "https://www.city.rikuzentakata.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m20",
+      "name": "釜石市 公式サイト",
+      "municipality": "釜石市",
+      "type": "html-auto",
+      "url": "https://www.city.kamaishi.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m21",
+      "name": "住田町 公式サイト",
+      "municipality": "住田町",
+      "type": "html-auto",
+      "url": "https://www.town.sumita.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m22",
+      "name": "大槌町 公式サイト",
+      "municipality": "大槌町",
+      "type": "html-auto",
+      "url": "https://www.town.otsuchi.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m23",
+      "name": "山田町 公式サイト",
+      "municipality": "山田町",
+      "type": "html-auto",
+      "url": "https://www.town.yamada.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m24",
+      "name": "岩泉町 公式サイト",
+      "municipality": "岩泉町",
+      "type": "html-auto",
+      "url": "https://www.town.iwaizumi.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m25",
+      "name": "田野畑村 公式サイト",
+      "municipality": "田野畑村",
+      "type": "html-auto",
+      "url": "https://www.vill.tanohata.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m26",
+      "name": "久慈市 公式サイト",
+      "municipality": "久慈市",
+      "type": "html-auto",
+      "url": "https://www.city.kuji.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m27",
+      "name": "二戸市 公式サイト",
+      "municipality": "二戸市",
+      "type": "html-auto",
+      "url": "https://www.city.ninohe.lg.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m28",
+      "name": "普代村 公式サイト",
+      "municipality": "普代村",
+      "type": "html-auto",
+      "url": "https://www.vill.fudai.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m29",
+      "name": "軽米町 公式サイト",
+      "municipality": "軽米町",
+      "type": "html-auto",
+      "url": "https://www.town.karumai.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m30",
+      "name": "野田村 公式サイト",
+      "municipality": "野田村",
+      "type": "html-auto",
+      "url": "https://www.vill.noda.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m31",
+      "name": "九戸村 公式サイト",
+      "municipality": "九戸村",
+      "type": "html-auto",
+      "url": "https://www.vill.kunohe.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m32",
+      "name": "洋野町 公式サイト",
+      "municipality": "洋野町",
+      "type": "html-auto",
+      "url": "https://www.town.hirono.iwate.jp/",
+      "official": true,
+      "enabled": true
+    },
+    {
+      "id": "m33",
+      "name": "一戸町 公式サイト",
+      "municipality": "一戸町",
+      "type": "html-auto",
+      "url": "https://www.town.ichinohe.iwate.jp/",
+      "official": true,
+      "enabled": true
+    }
+  ]
+}

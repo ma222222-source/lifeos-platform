@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075d70">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="岩手県の暮らしの手続きを、地図とやさしい言葉で案内します。">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; worker-src 'self'">
+  <link rel="manifest" href="manifest.webmanifest?v=31">
+  <link rel="stylesheet" href="styles.css?v=31">
+  <link rel="stylesheet" href="mobile.css?v=31">
+  <link rel="stylesheet" href="map-ui.css?v=31">
+  <link rel="stylesheet" href="enhancements.css?v=31">
+  <link rel="stylesheet" href="v04.css?v=40">
+  <link rel="stylesheet" href="v05.css?v=50">
+  <link rel="stylesheet" href="v06.css?v=60">
+  <link rel="stylesheet" href="v07.css?v=70">
+  <link rel="stylesheet" href="v08.css?v=80">
+  <link rel="stylesheet" href="v09.css?v=90">
+  <link rel="stylesheet" href="v10.css?v=101">
+  <link rel="stylesheet" href="v11.css?v=102">
+  <link rel="stylesheet" href="v12.css?v=103">
+  <link rel="stylesheet" href="v13.css?v=104">
+  <link rel="stylesheet" href="v14.css?v=105">
+  <title>いわて地域くらし手続きナビ</title>
+  <link rel="stylesheet" href="v15.css?v=106">
+  <link rel="stylesheet" href="v16.css?v=110">
+  <link rel="stylesheet" href="v17.css?v=120">
+  <link rel="stylesheet" href="v20.css?v=200">
+  <link rel="stylesheet" href="v30.css?v=300">
+  <link rel="stylesheet" href="v35.css?v=350">
+  <link rel="stylesheet" href="v40.css?v=402">
+</head>
+<body>
+  <noscript><div class="noscript-warning">このサービスを利用するにはJavaScriptを有効にしてください。地図、検索、進捗保存が利用できません。</div></noscript>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="ホーム"><span>岩</span><b>いわて地域くらし手続きナビ</b></a>
+      <div class="header-tools"><button class="theme-button" id="toggleTheme" type="button" aria-pressed="false" aria-label="ダークモードに切り替える"><span id="themeLabel">夜</span></button><button class="text-size-button" id="toggleTextSize" type="button" aria-pressed="false" aria-label="文字を大きく"><span id="textSizeLabel">文字を大きく</span><span class="mobile-text-size" id="mobileTextSize" aria-hidden="true">A+</span></button><button class="saved-button" id="showSaved" type="button" aria-label="保存した案内"><span class="saved-label">保存した案内</span> <b id="savedCount">0</b></button></div>
+    </div>
+  </header>
+  <nav class="page-toc" aria-label="ページの目次">
+    <div class="wrap page-toc-inner">
+      <strong>目次</strong>
+      <a href="#top" data-toc-link="top">最初から探す</a>
+      <a href="#regionGuide" data-toc-link="regionGuide">地域から探す</a>
+      <a href="#urgentHelp" data-toc-link="urgentHelp">いま困っている</a>
+      <a href="#troubleGuide" data-toc-link="troubleGuide">困りごと別</a>
+      <a href="#scenarioGuide" data-toc-link="scenarioGuide">状況別手続き</a>
+      <a href="#officialGuide" data-toc-link="officialGuide">公式相談先</a>
+    </div>
+  </nav>
+
+  <div class="network-status" id="networkStatus" role="status" aria-live="polite" hidden></div>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">岩手県の暮らしのために</p>
+          <h1>困ったときに必要なことを、<br><em>迷わず、順番に。</em></h1>
+          <p class="lead">引っ越し、子育て、介護、災害など。やること・期限・相談先を、分かりやすく整理します。</p>
+          <form class="keyword-search" id="keywordForm" role="search">
+            <label for="keyword">困りごと・手続き名から探す</label>
+            <div><input id="keyword" type="search" autocomplete="off" aria-autocomplete="list" aria-controls="searchSuggestions" aria-expanded="false" placeholder="例：介護、生活費、避難、保険、引っ越し"><button type="submit">探す</button></div>
+            <p>よくある言葉：<button type="button" data-word="介護">介護</button><button type="button" data-word="生活費">生活費</button><button type="button" data-word="避難">避難</button><button type="button" data-word="子ども">子ども</button><button type="button" data-word="保険">保険</button></p>
+            <div class="search-suggestions" id="searchSuggestions" hidden aria-live="polite" aria-label="検索候補"></div>
+          </form>
+          <div class="urgent-box">
+            <strong>急いでいるとき</strong>
+            <a href="https://www.pref.iwate.jp/kurashikankyou/anzenanshin/bosai/index.html" target="_blank" rel="noreferrer">避難・防災情報 ↗</a>
+            <button type="button" data-guide="income">生活費・仕事の相談 →</button>
+            <button type="button" data-guide="care">介護の相談 →</button>
+          </div>
+
+          <div class="living-status" aria-label="今日の利用ガイド">
+            <div class="living-status-main"><span class="living-orb" aria-hidden="true"></span><div><small id="timeGreeting">こんにちは</small><strong id="timeMessage">岩手の暮らしを案内します</strong></div></div>
+            <div class="living-status-actions"><button type="button" data-word="防災">防災</button><button type="button" data-word="病院">医療</button><button type="button" data-word="雪道">道路</button></div>
+          </div>
+          <p class="privacy"><span>i</span><span><strong>個人情報は入力不要です。</strong> 正式な手続きは、岩手県・お住まいの市町村の公式案内で確認してください。</span></p>
+        </div>
+
+        <aside class="map-card" id="regionGuide" aria-labelledby="mapTitle">
+          <div class="map-card-header"><div><p class="eyebrow">お住まいの市町村から探す</p><h2 id="mapTitle">地図で市町村を選ぶ</h2></div><button id="clearMunicipality" type="button" aria-label="選んだ市町村を解除" disabled>選択を解除</button></div>
+
+          <div class="map-toolbar" aria-label="地図操作">
+            <button id="mapZoomIn" type="button" aria-label="地図を拡大">＋</button>
+            <button id="mapZoomOut" type="button" aria-label="地図を縮小">−</button>
+            <button id="mapReset" type="button">全体表示</button>
+          </div>
+          <p class="map-help" id="mapKeyboardHelp">市町村にカーソルを置くと、その市町村が浮き上がります。クリック、または Enter / Space で選択できます。</p>
+          <p class="map-selection-hint" id="mapSelectionHint" role="status">市町村を選ぶと、選択中の地域名と次の操作がここに表示されます。</p>
+          <div class="map-canvas" id="mapCanvas" aria-label="岩手県の市町村案内地図">
+            <img class="map-fallback" id="mapFallback" src="./assets/iwate-municipalities.svg" alt="岩手県の市町村境界地図">
+            <svg id="municipalityMap" viewBox="0 0 420 610" role="group" aria-roledescription="操作できる地図" aria-label="岩手県の市町村を選ぶ地図" aria-describedby="mapKeyboardHelp mapSelectionHint"><g id="municipalityPaths"></g><g id="municipalityLabels" aria-hidden="true"></g></svg>
+            <span class="map-tooltip" id="mapTooltip" hidden></span>
+            <span class="map-selection-badge" id="mapSelectionBadge" role="status" hidden></span>
+            <span class="map-loading" id="mapLoading" aria-live="polite">地図を準備中</span>
+            <span class="map-sea">太平洋</span>
+
+            <div class="map-coach" id="mapCoach" role="status">
+              <div><strong>地図を直接触れます</strong><span>市町村にカーソルを置くと浮き上がり、クリックで生活案内が開きます。</span></div>
+              <button id="dismissMapCoach" type="button">わかった</button>
+            </div>
+          </div>
+
+          <section class="municipality-sheet" id="municipalitySheet" aria-live="polite" hidden>
+            <div class="municipality-sheet-head"><div><small>選択中の市町村</small><h3 id="municipalitySheetTitle">市町村名</h3></div><button id="closeMunicipalitySheet" type="button" aria-label="市町村パネルを閉じる">×</button></div>
+            <p id="municipalitySheetLead">公式情報、困りごと検索、相談前メモへすぐ進めます。</p>
+            <div class="municipality-context" aria-label="選択中の地域でできること">
+              <span>この地域を基準に案内します</span>
+              <button id="pinMunicipality" type="button" aria-pressed="false">よく見る地域に設定</button>
+            </div>
+            <div class="recent-municipalities" id="recentMunicipalities" hidden>
+              <small>最近見た市町村</small>
+              <div id="recentMunicipalityList"></div>
+            </div>
+            <div class="municipality-sheet-grid">
+              <button type="button" data-sheet-action="search">困りごとを探す</button>
+              <button type="button" data-sheet-action="note">相談前メモ</button>
+              <a id="municipalitySheetOfficial" href="#" target="_blank" rel="noreferrer">公式サイト ↗</a>
+            </div>
+          </section>
+
+          <section class="municipality-quick" id="municipalityQuick" aria-labelledby="municipalityQuickTitle" hidden>
+            <div class="municipality-quick-head">
+              <div>
+                <p class="eyebrow">選んだ地域ですぐ探す</p>
+                <h3 id="municipalityQuickTitle">市町村の生活案内</h3>
+              </div>
+              <span class="municipality-quick-status" id="municipalityQuickStatus">公式情報を優先</span>
+            </div>
+            <div class="municipality-quick-grid" aria-label="市町村の案内メニュー">
+              <button type="button" data-evidence-topic="medical"><span aria-hidden="true">🏥</span><strong>医療</strong><small>病院・医療費助成</small></button>
+              <button type="button" data-evidence-topic="disaster"><span aria-hidden="true">🛟</span><strong>防災</strong><small>避難・災害情報</small></button>
+              <button type="button" data-evidence-topic="childcare"><span aria-hidden="true">👶</span><strong>子育て</strong><small>保育・助成・学校</small></button>
+              <button type="button" data-evidence-topic="work"><span aria-hidden="true">💼</span><strong>仕事・生活</strong><small>就労・税・年金</small></button>
+              <button type="button" data-evidence-topic="garbage"><span aria-hidden="true">♻️</span><strong>ごみ</strong><small>分別・収集</small></button>
+              <button type="button" data-evidence-topic="moving"><span aria-hidden="true">🏠</span><strong>移住</strong><small>転入・住まい</small></button>
+              <button type="button" data-evidence-topic="admin"><span aria-hidden="true">📄</span><strong>行政手続き</strong><small>住民票・証明書</small></button>
+            </div>
+          </section>
+          <div class="selected-place" id="selectedPlace" role="status"><b>市町村を選ぶと、公式案内を探せます。</b><span>選んだ内容はこの端末にだけ保存されます。</span></div>
+          <label class="place-input-label" for="municipality">市町村名から選ぶ</label>
+          <div class="place-input"><select id="municipality"><option value="">選択してください</option></select><button id="findMunicipality" type="button">公式サイト</button></div>
+          <button class="note-button" id="openNote" type="button"><span aria-hidden="true">✎</span> 相談前メモを作る</button>
+          <p class="map-note">国土交通省「国土数値情報 行政区域データ（2025年）」をもとに表示しています。</p>
+        </aside>
+      </div>
+    </section>
+
+
+    <section class="v40-planner" id="movingPlanner" aria-labelledby="v40Title" hidden>
+      <div class="wrap v40-shell">
+        <div class="v40-intro">
+          <div><p class="eyebrow">Iwate v1.0 Evidence対応</p><h2 id="v40Title">引越し手続きを、条件から整理</h2><p id="v40Lead">転出元・転入先と家族状況から必要な手続きを作ります。公式情報が不足する項目は推測せず、自治体への確認に分けます。</p></div>
+          <div class="v40-intro-actions"><span class="v40-badge">33市町村・12分野</span><button id="v40Close" type="button">案内を閉じる</button></div>
+        </div>
+        <div class="v40-card v40-form">
+          <p id="v40Loading" class="v40-loading" role="status">手続データを読み込み中</p>
+          <div id="v40Form" hidden>
+            <div class="v40-form-grid"><label for="v40From">転出元<select id="v40From"><option value="">選択してください</option></select></label><span class="v40-arrow" aria-hidden="true">→</span><label for="v40To">転入先<select id="v40To"><option value="">選択してください</option></select></label></div>
+            <fieldset><legend>あなた・ご家族について</legend><div class="v40-options">
+              <label class="v40-option"><input type="checkbox" data-v40-condition="myNumber" checked><span>マイナンバーカード</span></label>
+              <label class="v40-option"><input type="checkbox" data-v40-condition="nhi" checked><span>国民健康保険</span></label>
+              <label class="v40-option"><input type="checkbox" data-v40-condition="children"><span>子育て世帯</span></label>
+              <label class="v40-option"><input type="checkbox" data-v40-condition="school"><span>小・中学生がいる</span></label>
+              <label class="v40-option"><input type="checkbox" data-v40-condition="elder"><span>介護認定がある</span></label>
+              <label class="v40-option"><input type="checkbox" data-v40-condition="disability"><span>障害福祉を利用</span></label>
+              <label class="v40-option"><input type="checkbox" data-v40-condition="foreign"><span>在留カードがある</span></label>
+              <label class="v40-option"><input type="checkbox" data-v40-condition="water" checked><span>水道を開始・停止</span></label>
+            </div></fieldset>
+            <p id="v40Error" class="v40-error" role="alert" hidden>転出元と転入先を選択してください。</p>
+            <button id="v40Build" class="v40-build" type="button">手続プランを作る</button>
+            <p class="v40-privacy">入力とプランはこの端末内だけに保存されます。</p>
+          </div>
+        </div>
+        <div class="v40-card v40-result" id="v40Result" tabindex="-1" hidden><div class="v40-placeholder"><div><strong>ここに手続プランが表示されます</strong><p>転出元と転入先を選び、条件を設定してください。</p></div></div></div>
+      </div>
+    </section>
+
+    <section class="today-dashboard" id="todayDashboard" aria-labelledby="todayDashboardTitle">
+      <div class="wrap today-dashboard-inner">
+        <div class="today-dashboard-copy">
+          <p class="eyebrow">今日の暮らし</p>
+          <h2 id="todayDashboardTitle"><span id="todayGreeting">こんにちは</span>。まず一つだけ進めましょう。</h2>
+          <p id="todayDashboardLead">選んだ市町村、途中の手続き、保存した案内をこの端末からまとめます。</p>
+        </div>
+        <div class="today-dashboard-grid">
+          <article class="today-card today-card-primary">
+            <span class="today-card-icon" aria-hidden="true">✓</span>
+            <div><small>途中の手続き</small><strong id="todayProgressTitle">まだありません</strong><span id="todayProgressText">手続きガイドを開いて確認すると、ここから続けられます。</span></div>
+            <button id="resumeTopProcedure" type="button" disabled>続きから</button>
+          </article>
+          <article class="today-card">
+            <span class="today-card-icon" aria-hidden="true">地</span>
+            <div><small>選択中の市町村</small><strong id="todayMunicipality">未選択</strong><span>地図から選ぶと、市町村の公式情報を優先します。</span></div>
+            <button id="todayChooseMunicipality" type="button">地図を見る</button>
+          </article>
+          <article class="today-card">
+            <span class="today-card-icon" aria-hidden="true">保</span>
+            <div><small>保存した案内</small><strong><span id="todaySavedCount">0</span>件</strong><span>あとで確認したい案内を、この端末に保存できます。</span></div>
+            <button id="todayOpenSaved" type="button">保存を見る</button>
+          </article>
+        </div>
+        <div class="today-quick" aria-label="よくある目的">
+          <button type="button" data-word="引っ越し">引っ越した</button>
+          <button type="button" data-word="子どもが生まれた">子どもが生まれた</button>
+          <button type="button" data-word="会社を辞めた">会社を辞めた</button>
+          <button type="button" data-word="家族の介護">家族の介護</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-results" id="searchResults" hidden role="region" aria-labelledby="resultTitle"><div class="wrap"><div class="result-heading"><div><p class="eyebrow">検索結果</p><h2 id="resultTitle" tabindex="-1">探したいこと</h2></div><button id="closeResults" type="button">閉じる ×</button></div><p class="result-note" id="resultNote" role="status" aria-live="polite" aria-atomic="true"></p><div id="resultList" class="result-list" aria-label="検索結果の一覧"></div></div></section>
+
+
+    <section class="continue-hub" id="continueHub" aria-labelledby="continueTitle" hidden>
+      <div class="wrap continue-hub-inner">
+        <div class="continue-hub-copy">
+          <p class="eyebrow">続きから進める</p>
+          <h2 id="continueTitle">途中の手続きを確認</h2>
+          <p id="continueSummary">保存した進捗をこの端末から読み込みます。</p>
+        </div>
+        <div class="continue-hub-list" id="continueList"></div>
+      </div>
+    </section>
+
+    <section class="rapid-help" id="urgentHelp" aria-labelledby="rapid-help-title"><div class="wrap"><div class="rapid-help-heading"><p class="eyebrow">いま急いでいる人へ</p><h2 id="rapid-help-title">緊急・相談の入口</h2><p>迷ったら、危険かどうかを先に判断してください。</p></div><div class="rapid-help-grid">
+      <a class="rapid-card danger" href="tel:119"><strong>火事・救急</strong><b>119</b><span>生命の危険、火災、救急車が必要なとき</span></a>
+      <a class="rapid-card danger" href="tel:110"><strong>事件・事故</strong><b>110</b><span>警察への緊急通報が必要なとき</span></a>
+      <a class="rapid-card" href="https://sabo.pref.iwate.jp/Top" target="_blank" rel="noreferrer"><strong>大雨・土砂災害</strong><b>警戒情報</b><span>岩手県の公式危険度情報を確認</span></a>
+      <a class="rapid-card" href="https://www.douro.com/" target="_blank" rel="noreferrer"><strong>雪道・通行止め</strong><b>道路情報</b><span>通行規制・路面・積雪を公式情報で確認</span></a>
+      <a class="rapid-card" href="https://www.pref.iwate.jp/soudan/1002076.html" target="_blank" rel="noreferrer"><strong>相談先が分からない</strong><b>相談窓口</b><span>県の公式一覧から内容別に探す</span></a>
+    </div></div></section>
+
+    <section class="wrap topic-section" id="troubleGuide" aria-labelledby="topic-title">
+      <div class="section-heading"><div><p class="eyebrow">言葉にできなくても大丈夫</p><h2 id="topic-title">困りごとから探す</h2></div><p>近い言葉を押すだけで、最初の相談先を表示します。</p></div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <section class="wrap recent-section" id="recentSection" aria-labelledby="recent-title" hidden><div class="section-heading"><div><p class="eyebrow">続きから確認</p><h2 id="recent-title">最近見た案内</h2></div><button class="clear-history" id="clearHistory" type="button">履歴を消す</button></div><div class="recent-grid" id="recentGrid"></div></section>
+
+    <section class="wrap section" id="scenarioGuide" aria-labelledby="scenario-title">
+      <div class="section-heading"><div><p class="eyebrow">状況から探す</p><h2 id="scenario-title">いま近い状況を選んでください</h2></div><p>まずやることから、ひとつずつ確認できます。</p></div>
+      <div class="guide-filter-bar" aria-label="案内の種類で絞り込む"><div class="guide-filters" id="guideFilters"></div><p id="guideFilterCount" role="status" aria-live="polite"></p></div>
+      <div class="scenario-grid" id="scenarioGrid"></div>
+    </section>
+
+    <section class="official-section" id="officialGuide"><div class="wrap"><p class="eyebrow">岩手県の公式情報</p><h2>相談先を先に知りたいとき</h2><div class="official-grid">
+      <a href="https://www.pref.iwate.jp/kurashikankyou/anzenanshin/bosai/index.html" target="_blank" rel="noreferrer"><strong>岩手県の防災情報</strong><span>避難・防災に関する県の案内</span><b>↗</b></a>
+      <a href="https://www.pref.iwate.jp/kurashikankyou/fukushi/koureisha/1003646/1003649.html" target="_blank" rel="noreferrer"><strong>地域包括支援センター</strong><span>介護・高齢者の総合相談先</span><b>↗</b></a>
+      <a href="https://www.pref.iwate.jp/kurashikankyou/fukushi/seikatujiritsusien/1003572.html" target="_blank" rel="noreferrer"><strong>生活の困りごと相談</strong><span>生活困窮者自立支援制度の案内</span><b>↗</b></a>
+      <a href="https://www.pref.iwate.jp/soudan/1002076.html" target="_blank" rel="noreferrer"><strong>岩手県 相談窓口一覧</strong><span>暮らし・家庭・安全・こころの相談をまとめて確認</span><b>↗</b></a>
+      <a href="https://www.pref.iwate.jp/kurashikankyou/1021252/1023995.html" target="_blank" rel="noreferrer"><strong>移住・定住の相談</strong><span>岩手で暮らす・働くための県の相談窓口</span><b>↗</b></a>
+    </div></div></section>
+
+    <section class="wrap how"><div><p class="eyebrow">このサイトの使い方</p><h2>迷ったら、3つだけ</h2></div><ol>
+      <li><i>1</i><div><strong>言葉・地図・状況から探す</strong><p>分かるところから選びます。</p></div></li>
+      <li><i>2</i><div><strong>まずやることを確認する</strong><p>期限があることから、一つずつ進めます。</p></div></li>
+      <li><i>3</i><div><strong>公式の相談先へ進む</strong><p>岩手県や市町村の公式情報へつなぎます。</p></div></li>
+    </ol></section>
+  </main>
+
+  <section class="release-status" id="releaseStatus" aria-labelledby="releaseStatusTitle">
+    <div class="wrap release-status-inner">
+      <div>
+        <p class="eyebrow">正式版 v4.0.0</p>
+        <h2 id="releaseStatusTitle">安心して試せる状態を優先しています</h2>
+        <p>進捗とメモは、この端末のブラウザ内に保存されます。公式情報は外部サイトを開く前に確認画面を表示します。</p>
+      </div>
+      <dl>
+        <div><dt>保存先</dt><dd id="v10StorageStatus">確認中</dd></div>
+        <div><dt>公式リンク</dt><dd>HTTPS・確認画面付き</dd></div>
+        <div><dt>アプリ版</dt><dd>4.0.0</dd></div>
+      </dl>
+    </div>
+  </section>
+  <footer><div class="wrap footer-inner"><div><strong>いわて地域くらし手続きナビ</strong><p>岩手県内の情報を少しずつ加えていく、無料の案内サイトです。</p></div><p>情報の最終確認は、岩手県・各市町村・公的機関の公式案内でお願いします。</p></div></footer>
+  <dialog id="guideDialog" aria-labelledby="guideTitle" aria-describedby="guideLead"><div class="dialog-header"><button class="close" data-close="guideDialog" type="button" aria-label="閉じる">×</button></div><div id="guideContent"></div></dialog>
+  <dialog id="savedDialog" aria-labelledby="savedDialogTitle"><div class="dialog-header"><h2 id="savedDialogTitle">保存した案内</h2><button class="close" data-close="savedDialog" type="button" aria-label="閉じる">×</button></div><div class="saved-content" id="savedContent"></div></dialog>
+  <dialog id="noteDialog" aria-labelledby="noteTitle"><div class="dialog-header"><div><p class="dialog-eyebrow">電話・窓口で話す前に</p><h2 id="noteTitle">相談前メモ</h2></div><button class="close" data-close="noteDialog" type="button" aria-label="閉じる">×</button></div><div class="note-content"><p>困っていることや聞きたいことを、短く書いておけます。<strong>内容はこの端末にだけ保存</strong>されます。</p><p class="note-place">選択中の市町村：<b id="noteMunicipality">未選択</b></p><label for="consultationNote">例：いつから困っているか／相談したいこと／必要な手続き</label><textarea id="consultationNote" rows="8" maxlength="1600" placeholder="ここにメモを書いてください。住所・口座番号など、大切な個人情報は書かないでください。"></textarea><div class="note-actions"><button id="saveNote" type="button">この端末に保存</button><button id="copyNote" type="button">コピーする</button><button id="printNote" type="button">印刷する</button><button id="clearNote" type="button">消す</button></div></div></dialog>
+
+  <nav class="mobile-dock" aria-label="スマートフォン用メニュー">
+    <a href="#top" data-dock-target="home"><span aria-hidden="true">⌂</span><b>ホーム</b></a>
+    <button type="button" id="dockMap" data-dock-target="map"><span aria-hidden="true">地</span><b>地図</b></button>
+    <button type="button" id="dockSearch" data-dock-target="search"><span aria-hidden="true">探</span><b>探す</b></button>
+    <button type="button" id="dockSaved" data-dock-target="saved"><span aria-hidden="true">保</span><b>保存</b></button>
+  </nav>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <script src="app.js?v=76"></script>
+  <script src="v40.js?v=402"></script>
+</body>
+</html>

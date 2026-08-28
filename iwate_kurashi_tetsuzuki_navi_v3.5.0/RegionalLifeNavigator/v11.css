@@ -1,0 +1,18 @@
+/* v1.0.2 onboarding, diagnostics and recovery */
+.v11-dialog{max-width:560px;width:calc(100% - 28px);border:0;border-radius:24px;padding:0;background:var(--panel,#fff);color:var(--ink,#162222);box-shadow:0 30px 100px rgba(0,0,0,.28)}
+.v11-dialog::backdrop{background:rgba(8,22,26,.6);backdrop-filter:blur(5px)}
+.v11-dialog-body{padding:clamp(22px,5vw,34px)}
+.v11-dialog h2{margin:.25rem 0 1rem;font-size:clamp(1.5rem,4vw,2rem)}
+.v11-welcome-steps{display:grid;gap:14px;margin:18px 0;padding:0;list-style:none;counter-reset:v11step}
+.v11-welcome-steps li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:14px;border:1px solid var(--line,#d7ddd9);border-radius:16px;background:var(--surface,#f7faf9);counter-increment:v11step}
+.v11-welcome-steps li::before{content:counter(v11step);grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#075d70;color:#fff;font-weight:900}
+.v11-welcome-steps b{font-size:1.02rem}.v11-welcome-steps span,.v11-note{color:var(--muted,#5b6868);line-height:1.65}
+.v11-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.v11-dialog-actions button{min-height:46px;padding:0 18px;border:1px solid #075d70;border-radius:12px;background:#075d70;color:#fff;font:inherit;font-weight:800}.v11-dialog-actions .secondary,.v11-dialog-actions-two button:last-child{background:transparent;color:var(--ink,#162222);border-color:var(--line,#ccd5d3)}
+.v11-diagnostic-dialog pre{max-height:42vh;overflow:auto;padding:16px;border-radius:14px;background:#0e1b1f;color:#ecffff;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:.86rem}
+.v11-diagnostic-button{position:fixed;right:18px;bottom:18px;z-index:1600;min-height:44px;padding:0 14px;border:1px solid rgba(7,93,112,.25);border-radius:999px;background:var(--panel,#fff);color:var(--ink,#162222);box-shadow:0 10px 30px rgba(0,0,0,.16);font:inherit;font-weight:800;cursor:pointer}
+.v11-diagnostic-button:hover{transform:translateY(-2px)}
+.v11-update-banner{position:sticky;top:0;z-index:2300;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:#e8f6f8;color:#073c47;border-bottom:1px solid #a9d5dc;font-weight:800}.v11-update-banner button{min-height:38px;padding:0 13px;border:1px solid #075d70;border-radius:10px;background:#075d70;color:#fff;font:inherit;font-weight:800}.v11-update-banner .secondary{background:transparent;color:#075d70}
+.v11-recovery-notice{position:fixed;left:50%;bottom:20px;z-index:2500;display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:min(620px,calc(100% - 24px));padding:16px;border-radius:16px;background:#fff3cd;color:#594500;border:1px solid #e0c36f;box-shadow:0 18px 60px rgba(0,0,0,.24);transform:translateX(-50%)}.v11-recovery-notice strong{grid-column:1}.v11-recovery-notice span{line-height:1.5}.v11-recovery-notice button{grid-column:2;grid-row:1/3;align-self:center;min-height:42px;border:1px solid #705b00;border-radius:10px;background:#705b00;color:#fff;font:inherit;font-weight:800}
+@media(max-width:720px){.v11-diagnostic-button{right:12px;bottom:84px}.v11-update-banner{flex-wrap:wrap}.v11-recovery-notice{grid-template-columns:1fr}.v11-recovery-notice button{grid-column:1;grid-row:auto;width:100%}.v11-dialog-actions-two{display:grid;grid-template-columns:1fr}.v11-dialog-actions-two button{width:100%}}
+@media(prefers-reduced-motion:reduce){.v11-diagnostic-button:hover{transform:none}}
+@media print{.v11-dialog,.v11-diagnostic-button,.v11-update-banner,.v11-recovery-notice{display:none!important}}

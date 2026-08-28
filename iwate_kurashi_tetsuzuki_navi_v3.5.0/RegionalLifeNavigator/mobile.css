@@ -1,0 +1,19 @@
+@media (max-width:600px){
+  .wrap{width:calc(100% - 28px)}
+  .header-inner{gap:4px}
+  .brand b{font-size:.75rem;overflow:hidden;text-overflow:ellipsis}
+  .saved-button{padding:3px;font-size:.72rem}
+  .hero h1{font-size:1.95rem;overflow-wrap:anywhere}
+  .keyword-search>div,.place-input{flex-direction:column}
+  .keyword-search>div button,.place-input button{width:100%}
+  .urgent-box a,.urgent-box button{width:100%;text-align:left}
+  .map-card-header{align-items:flex-start}
+  .map-card h2{font-size:1.2rem}
+  .map-canvas{max-width:335px}
+  .map-label{font-size:6px;padding:1px 2px}
+}
+@media print{
+  header,.hero,.search-results,.official-section,.how,footer,.dialog-header,.guide-actions{display:none!important}
+  dialog{display:block!important;position:static;width:100%;max-height:none;box-shadow:none}
+  .guide-content{padding:0}
+}

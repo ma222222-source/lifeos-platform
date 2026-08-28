@@ -1,0 +1,19 @@
+/* v1.0 release-candidate quality layer */
+.noscript-warning{padding:14px 18px;background:#8f1d14;color:#fff;font-weight:800;text-align:center;line-height:1.6}
+.release-status{padding:clamp(38px,6vw,72px) 0;background:linear-gradient(135deg,rgba(7,93,112,.08),rgba(255,255,255,.45));border-top:1px solid var(--line,#d7ddd9)}
+.release-status-inner{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:28px;align-items:start}
+.release-status h2{margin:.2rem 0 .7rem;font-size:clamp(1.5rem,3vw,2.25rem)}
+.release-status p{max-width:68ch;line-height:1.8}
+.release-status dl{margin:0;padding:20px;border:1px solid var(--line,#d7ddd9);border-radius:20px;background:var(--panel,#fff);box-shadow:0 12px 34px rgba(20,45,50,.08)}
+.release-status dl div{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid var(--line,#d7ddd9)}
+.release-status dl div:last-child{border-bottom:0}
+.release-status dt{color:var(--muted,#5b6868)}
+.release-status dd{margin:0;font-weight:800;text-align:right}
+.v10-storage-warning{position:sticky;top:0;z-index:2100;padding:11px 16px;background:#fff0d5;color:#604400;text-align:center;font-weight:800;border-bottom:1px solid #e8c979}
+.v10-external-dialog{max-width:460px;width:calc(100% - 32px);border:0;border-radius:22px;padding:0;background:var(--panel,#fff);color:var(--ink,#162222);box-shadow:0 28px 90px rgba(0,0,0,.26)}
+.v10-external-dialog::backdrop{background:rgba(8,22,26,.58);backdrop-filter:blur(4px)}
+.v10-external-dialog form{padding:26px}.v10-external-dialog h2{margin:.25rem 0 .7rem}.v10-external-dialog p{line-height:1.7;overflow-wrap:anywhere}
+.v10-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.v10-dialog-actions button{min-height:46px;border-radius:12px;border:1px solid var(--line,#ccd5d3);font:inherit;font-weight:800}.v10-dialog-actions .primary{background:#075d70;color:#fff;border-color:#075d70}
+@media(max-width:720px){.release-status-inner{grid-template-columns:1fr}.v10-dialog-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.v10-external-dialog{scroll-behavior:auto}}
+@media print{.release-status,.v10-storage-warning,.v10-external-dialog{display:none!important}}

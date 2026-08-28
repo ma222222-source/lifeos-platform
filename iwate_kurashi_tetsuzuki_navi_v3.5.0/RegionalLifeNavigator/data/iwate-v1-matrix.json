@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "cutoff": "2026-08-10",
+  "services": ["resident","myNumber","nhi","education","water","childcare","elderCare","disability","foreignResident","medical","pension","tax"],
+  "municipalities": {
+    "盛岡市":"VVVVBVVBVVVB","八幡平市":"VVVBBVVVVVVB","滝沢市":"VVVVVBVBVBVB","雫石町":"VVVBBBVBVBVB","葛巻町":"VVVBVVVBVVVB","岩手町":"VVVBBVVBVBVB","紫波町":"VVVBVVVBVVVB","矢巾町":"VVVVBVVBVVVB",
+    "花巻市":"VVVVBVVBVVVB","北上市":"VVVBBBVBVBVB","遠野市":"VVVVVVVBVBVB","一関市":"VVVVBBVVVVVB","奥州市":"VVVBBVVBVVVB","西和賀町":"VVVVBBVBVBVV","金ケ崎町":"VVVBBVVBVBVB","平泉町":"VVVVBVVBVVVB",
+    "宮古市":"VVVVVVVVVVVB","大船渡市":"VVVVVVVVVVVB","陸前高田市":"VVVVVVVVVVVB","釜石市":"VVVBVVVVVVVV","住田町":"VVVVBVVBVBVB","大槌町":"VVVBVVVBVVVV","山田町":"VVVBVBVBVBVB","岩泉町":"VVVBVBVBVVVB","田野畑村":"VVVBBVVBVBVB",
+    "久慈市":"VVVVVVVVVVVV","二戸市":"VVVBVVVBVVVB","普代村":"VVVVBBVBVBVB","軽米町":"VVVBBBVBVBVB","野田村":"VVVVVBVVVVVB","九戸村":"VVVVVVVVVVVB","洋野町":"VVVBVVVVVVVB","一戸町":"VVVVVBVBVVVB"
+  }
+}

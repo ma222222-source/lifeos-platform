@@ -1,0 +1,53 @@
+{
+  "name": "いわて地域くらし手続きナビ",
+  "short_name": "いわて手続きナビ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f5ed",
+  "theme_color": "#0b5a70",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "iwate-kurashi-tetsuzuki-navi",
+  "description": "岩手県33市町村の引越しEvidence判定、手続き、地区・生活圏、公式最新情報、家族計画、期限、進捗を一括管理できる地域生活ナビ。",
+  "scope": "./",
+  "orientation": "any",
+  "categories": [
+    "government",
+    "utilities",
+    "productivity"
+  ],
+  "version": "4.0.0",
+  "release_status": "stable",
+  "shortcuts": [
+    {
+      "name": "まとめて計画",
+      "short_name": "計画",
+      "url": "./?action=workspace",
+      "icons": [
+        {
+          "src": "favicon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "全体検索",
+      "short_name": "検索",
+      "url": "./?action=search",
+      "icons": [
+        {
+          "src": "favicon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+.v15-support-panel {
+  grid-column: 1 / -1;
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--accent, #0b5a70) 24%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface, #fff) 92%, #e7f5f7);
+}
+.v15-support-heading { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; }
+.v15-support-heading h3 { margin:0; font-size:1.25rem; }
+.v15-status-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0; }
+.v15-status-grid div { padding:14px; border-radius:14px; background:var(--surface, #fff); border:1px solid var(--line, #d8e0e4); }
+.v15-status-grid dt { font-size:.82rem; color:var(--muted, #53636c); }
+.v15-status-grid dd { margin:6px 0 0; font-weight:800; }
+#v15DataState[data-state="warning"] { color:#9a3412; }
+#v15DataState[data-state="ok"] { color:#176b35; }
+.v15-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.v15-actions button { min-height:44px; }
+.v15-actions .danger { background:#fff1f0; color:#a1261d; border-color:#e4aaa5; }
+.v15-shortcuts { margin:14px 0 0; color:var(--muted, #53636c); font-size:.88rem; }
+kbd { padding:2px 6px; border:1px solid #b9c3c9; border-bottom-width:2px; border-radius:5px; background:#fff; font:inherit; font-size:.8em; }
+.v15-dialog { width:min(760px, calc(100% - 28px)); border:0; border-radius:22px; padding:0; box-shadow:0 24px 80px rgb(0 0 0 / 24%); }
+.v15-dialog::backdrop { background:rgb(8 24 31 / 56%); backdrop-filter:blur(3px); }
+.v15-dialog-body { position:relative; padding:26px; }
+.v15-dialog-close { position:absolute; top:14px; right:14px; width:42px; height:42px; border-radius:999px; }
+#v15DiagnosticPreview { max-height:52vh; overflow:auto; padding:16px; border-radius:14px; background:#10232a; color:#e8f5f7; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.78rem; line-height:1.55; }
+.v15-dialog-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+@media (max-width:700px) {
+  .v15-support-heading { flex-direction:column; }
+  .v15-status-grid { grid-template-columns:1fr; }
+  .v15-actions { display:grid; grid-template-columns:1fr; }
+  .v15-actions button { width:100%; }
+  .v15-shortcuts { display:none; }
+  .v15-dialog-body { padding:22px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v15-support-panel *, .v15-dialog * { scroll-behavior:auto !important; transition:none !important; }
+}
